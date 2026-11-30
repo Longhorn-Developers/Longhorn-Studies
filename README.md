@@ -90,11 +90,22 @@ Rules:
 - Capture every dashboard change as a migration in the same PR. A change made only in the dashboard goes live without review and is missing from the repo.
 - NEVER edit a migration that has been merged; add a new one.
 - Data every database needs (the majors list) goes in a migration. Test data goes in `supabase/seed.sql`, which never runs on production.
-- Hide rows with `status = 'inactive'` instead of deleting them.
+- Hide places and spots with `status = 'inactive'` instead of deleting them. Deleting a spot also deletes its bookmarks and reviews.
 
 ### Storage buckets
 
-`spot-photos` and `user_avatars` are declared in `supabase/config.toml`, which creates them in local and test databases.
+`spot-photos`, `user_avatars` and `review_photos` are declared in `supabase/config.toml`, which creates them in local and test databases. On production, create a new bucket in the dashboard with the same settings.
+
+### Storage cleanup
+
+When a review or an account is deleted, the database asks Storage to delete its files (the review's photos, or everything in the user's folders). Depends on two Vault secrets on production:
+
+| Secret | Value |
+| --- | --- |
+| `project_url` | `https://<project-ref>.supabase.co` |
+| `storage_cleanup_key` | A secret API key used only for this (Project Settings → API Keys → Secret keys) |
+
+Without them, cleanup is skipped with a warning, as expected on local and test databases. Requests aren't retried. To check recent ones in the SQL editor: `select created, status_code, content from net._http_response order by created desc limit 20;`
 
 ### Drizzle
 
