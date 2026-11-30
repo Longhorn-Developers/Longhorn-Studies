@@ -1,9 +1,11 @@
 import { Image, type ImageSource } from "expo-image";
 import { router } from "expo-router";
-import { View } from "react-native";
+import { useState } from "react";
+import { Alert, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button, Carousel, Text, TextLink } from "@/components/ui";
+import { signInWithGoogle } from "@/lib/google-auth";
 
 type Slide = { art: ImageSource; title: string; body: string };
 
@@ -30,8 +32,22 @@ const SLIDES: Slide[] = [
 const ART_RATIO = 1412 / 1488;
 
 export default function WelcomeScreen() {
-  // Sign-up and log-in aren't wired up yet; both go to the next step.
+  // Log-in isn't wired up yet; it goes to the next step.
   const next = () => router.push("/onboarding/profile");
+
+  const [signingIn, setSigningIn] = useState(false);
+  const googleSignIn = async () => {
+    setSigningIn(true);
+    try {
+      const session = await signInWithGoogle();
+      if (session) next(); // null = the user closed the browser
+    } catch (e) {
+      console.error(e);
+      Alert.alert("Google sign-in failed", e instanceof Error ? e.message : String(e));
+    } finally {
+      setSigningIn(false);
+    }
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-page">
@@ -61,7 +77,13 @@ export default function WelcomeScreen() {
       </View>
 
       <View className="items-center gap-5 px-6 pb-8">
-        <Button label="Sign up with Google" size="lg" fullWidth onPress={next} />
+        <Button
+          label="Sign up with Google"
+          size="lg"
+          fullWidth
+          disabled={signingIn}
+          onPress={googleSignIn}
+        />
         <Text variant="body-md" color="secondary">
           Already have an account? <TextLink label="Log in" onPress={next} />
         </Text>
