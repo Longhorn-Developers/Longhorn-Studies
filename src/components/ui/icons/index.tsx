@@ -3,6 +3,7 @@ import { SvgProps } from "react-native-svg";
 import BookmarkIcon from "./bookmark";
 import CaretRightIcon from "./caret-right";
 import ClockIcon from "./clock";
+import MagnifyingIcon from "./magnifying";
 import SparkleIcon from "./sparkle";
 import StarFullIcon from "./star-full";
 import WalkingIcon from "./walking";
@@ -11,5 +12,5 @@ export interface IconProps extends SvgProps {
   size?: number;
 }
 
-export { BookmarkIcon, CaretRightIcon, ClockIcon, SparkleIcon, StarFullIcon, WalkingIcon };
+export { BookmarkIcon, CaretRightIcon, ClockIcon, MagnifyingIcon, SparkleIcon, StarFullIcon, WalkingIcon };
 
