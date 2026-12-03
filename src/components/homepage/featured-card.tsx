@@ -33,18 +33,9 @@ export default function FeaturedCard ({
         {building} {location}
       </Text>
       <View style={styles.elipsesView}>
-        <View style={[{
-          top: 4,
-          left: 8,
-        }, styles.elipseOn]} />
-        <View style={[{
-          top: 4,
-          left: 16,
-        }, styles.elipseOff]} />
-        <View style={[{
-          top: 4,
-          left: 24,
-        }, styles.elipseOff]} />
+        <View style={styles.elipseOn} />
+        <View style={styles.elipseOff} />
+        <View style={styles.elipseOff} />
       </View>
     </View>
   );
@@ -78,14 +69,12 @@ const styles = StyleSheet.create({
   elipseOff: {
     width: 4,
     height: 4,
-    position: "absolute",
     backgroundColor: "#9ca3af",
     borderRadius: 2,
   },
   elipseOn: {
     width: 4,
     height: 4,
-    position: "absolute",
     backgroundColor: "white",
     borderRadius: 2,
   },
@@ -97,6 +86,12 @@ const styles = StyleSheet.create({
     left: 163,
     backgroundColor: "#303234c7",
     borderRadius: 6,
+    paddingTop: 4,
+    paddingBottom: 4,
+    paddingLeft: 8,
+    paddingRight: 8,
+    flexDirection: "row",
+    gap: 4,
   },
   gradient: {
     position: 'absolute',
@@ -110,31 +105,29 @@ const styles = StyleSheet.create({
   headerIcon: {
     width: 14,
     height: 14,
-    position: "absolute",
-    top: 5,
-    left: 8,
     color: "#bf5700",
   },
   headerText: {
-    width: 112,
+    width: "100%",
     height: 14,
-    position: "absolute",
-    top: 5,
-    left: 26,
-    //backgroundColor: "white",
-    //padding: 20,
     color: "#bf5700",
     fontSize: 12,
     fontWeight: "bold",
   },
   headerView: {
-    width: 138,
+    width: 148,
     height: 24,
     position: "absolute",
     top: 12,
     left: 12,
     backgroundColor: "white",
     borderRadius: 12,
+    paddingTop: 4,
+    paddingBottom: 4,
+    paddingLeft: 8,
+    paddingRight: 10,
+    flexDirection: "row",
+    gap: 4,
   },
   image: {
     width: 361,

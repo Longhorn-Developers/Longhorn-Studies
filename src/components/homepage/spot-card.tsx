@@ -22,29 +22,35 @@ export default function SpotCard ({
   return (
     <View style={styles.baseView}>
       <Image source={imgSrc} style={styles.image} />
-      <View style={[{top: 12}, styles.innerView]}>
-        <Text style={styles.buildingText}>
-          {building}
-        </Text>
-        <Text style={styles.locationText}>
-          {location}
-        </Text>
-      </View>
-      <View style={[{top: 34}, styles.innerView]}>
-        <StarFullIcon />
-        <Text style={styles.ratingText}>
-          {rating}
-        </Text>
-        <WalkingIcon style={styles.walkingIcon} />
-        <Text style={styles.walkingText}>
-          {distance}
-        </Text>
-      </View>
-      <View style={[{top: 50}, styles.innerView]}>
-        <ClockIcon style={{width: 16}}/>
-        <Text style={styles.hoursText}>
-          {hours}
-        </Text>
+      <View style={styles.infoView}>
+        <View style={styles.innerView}>
+          <Text style={styles.buildingText}>
+            {building}
+          </Text>
+          <Text style={styles.locationText}>
+            {location}
+          </Text>
+        </View>
+        <View style={styles.metaView}>
+          <View style={styles.innerMeta}>
+            <StarFullIcon style={styles.iconFix}/>
+            <Text style={styles.ratingText}>
+              {rating}
+            </Text>
+          </View>
+          <View style={styles.innerMeta}>
+            <WalkingIcon />
+            <Text style={styles.walkingText}>
+              {distance}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.innerView}>
+          <ClockIcon style={styles.iconFix}/>
+          <Text style={styles.hoursText}>
+            {hours}
+          </Text>
+        </View>
       </View>
       <CaretRightIcon style={styles.caretRightIcon} />
     </View>
@@ -61,60 +67,69 @@ const styles = StyleSheet.create({
     outlineOffset: -1,
     outlineWidth: 1,
     outlineColor: "gray",
+    paddingTop: 8,
+    paddingBottom: 8,
+    paddingLeft: 8,
+    paddingRight: 12,
+    flexDirection: "row",
+    gap: 12,
   },
   buildingText: {
-    position: "absolute",
     fontWeight: "bold",
     fontSize: 12,
     color: "#bf5700",
   },
   caretRightIcon: {
-    position: "absolute",
-    top: 30,
-    right: 12,
+    position: "relative",
+    top: 22,
   },
   hoursText: {
-    position: "absolute",
-    top: 4,
-    left: 18,
     fontSize: 12,
     color: "black",
+  },
+  iconFix: {
+    width: 16,
+    position: "relative",
+    top: -4,
   },
   image: {
     width: 64,
     height: 64,
-    position: "absolute",
-    top: 8,
-    left: 8,
-    borderRadius: 10,
+    borderRadius: 8,
+  },
+  infoView: {
+    width: 231,
+    height: 62,
+    flexDirection: "column",
+    gap: 4,
+  },
+  innerMeta: {
+    height: 18,
+    flexDirection: "row",
+    gap: 2,
   },
   innerView: {
     width: 200,
-    height: 20,
-    position: "absolute",
-    left: 84,
-    backgroundColor: "white",
+    height: 18,
+    flexDirection: "row",
+    gap: 4,
   },
   locationText: {
-    position: "absolute",
-    left: 40,
     fontSize: 12,
     color: "black",
   },
+  metaView: {
+    width: 200,
+    height: 18,
+    flexDirection: "row",
+    gap: 12,
+  },
   ratingText: {
-    position: "absolute",
-    left: 18,
     fontWeight: "bold",
     fontSize: 12,
     color: "black",
   },
-  walkingIcon: {
-    position: "absolute",
-    left: 50,
-  },
   walkingText: {
-    position: "absolute",
-    left: 68,
     fontSize: 12,
     color: "black",
   },

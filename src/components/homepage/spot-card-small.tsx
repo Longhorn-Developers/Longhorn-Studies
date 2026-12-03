@@ -18,23 +18,21 @@ export default function SpotCardSmall ({
   return (
     <View style={styles.baseView}>
       <Image source={imgSrc} style={styles.image} />
-      <View style={[{
-        top: 8,
-      }, styles.innerView]}>
-        <Text style={styles.buildingText}>
-          {building}
-        </Text>
-        <Text style={styles.locationText}>
-          {location}
-        </Text>
-      </View>
-      <View style={[{
-        bottom: 4,
-      }, styles.innerView]}>
-        <StarFullIcon />
-        <Text style={styles.ratingText}>
-          {rating}
-        </Text>
+      <View style={styles.infoView}>
+        <View style={styles.innerView}>
+          <Text style={styles.buildingText}>
+            {building}
+          </Text>
+          <Text style={styles.locationText}>
+            {location}
+          </Text>
+        </View>
+        <View style={styles.innerView}>
+          <StarFullIcon style={styles.iconFix} />
+          <Text style={styles.ratingText}>
+            {rating}
+          </Text>
+        </View>
       </View>
     </View>
   );
@@ -50,37 +48,47 @@ const styles = StyleSheet.create({
     outlineOffset: -1,
     outlineWidth: 1,
     outlineColor: "gray",
+    paddingTop: 5,
+    paddingBottom: 5,
+    paddingLeft: 5,
+    paddingRight: 17,
+    flexDirection: "row",
+    gap: 8,
   },
   buildingText: {
-    position: "absolute",
     fontWeight: "bold",
     fontSize: 12,
     color: "#bf5700",
   },
+  iconFix: {
+    width: 16,
+    position: "relative",
+    top: -4,
+  },
   image: {
     width: 40,
     height: 40,
-    position: "absolute",
-    top: 5,
-    left: 5,
     borderRadius: 20,
   },
-  innerView: {
+  infoView: {
     width: 105,
-    height: 20,
-    position: "absolute",
-    left: 52,
-    backgroundColor: "white",
+    height: 40,
+    paddingTop: 3,
+    paddingBottom: 3,
+    flexDirection: "column",
+    gap: 2,
+  },
+  innerView: {
+    width: "100%",
+    height: 16,
+    flexDirection: "row",
+    gap: 4,
   },
   locationText: {
-    position: "absolute",
-    right: 0,
     fontSize: 12,
     color: "black",
   },
   ratingText: {
-    position: "absolute",
-    left: 18,
     fontWeight: "bold",
     fontSize: 12,
     color: "black",
