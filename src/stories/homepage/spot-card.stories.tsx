@@ -27,5 +27,6 @@ export const Default: Story = {
     rating: "4.4",
     hours: "Open until 2 AM",
     distance: "18 min walk",
+    restricted: false,
   },
 };

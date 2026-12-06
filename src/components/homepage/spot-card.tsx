@@ -1,6 +1,7 @@
 import { Image } from "expo-image";
 import { StyleSheet, Text, View } from "react-native";
 import { CaretRightIcon, ClockIcon, StarFullIcon, WalkingIcon } from "../ui/icons";
+import SunIcon from "../ui/icons/sun";
 
 export interface SpotCardProps {
   imgSrc: string;
@@ -9,6 +10,7 @@ export interface SpotCardProps {
   rating: string;
   hours: string;
   distance: string;
+  restricted: boolean;
 }
 
 export default function SpotCard ({
@@ -18,6 +20,7 @@ export default function SpotCard ({
   rating,
   hours,
   distance,
+  restricted,
 }: SpotCardProps) {
   return (
     <View style={styles.baseView}>
@@ -50,9 +53,21 @@ export default function SpotCard ({
           <Text style={styles.hoursText}>
             {hours}
           </Text>
+          {restricted && <RestrictedPill />}
         </View>
       </View>
       <CaretRightIcon style={styles.caretRightIcon} />
+    </View>
+  );
+}
+
+function RestrictedPill () {
+  return (
+    <View style={styles.restrictedView}>
+      <SunIcon color="#bf5700" style={styles.iconFix} />
+      <Text style={styles.buildingText}>
+        Restricted
+      </Text>
     </View>
   );
 }
@@ -86,6 +101,7 @@ const styles = StyleSheet.create({
   hoursText: {
     fontSize: 12,
     color: "black",
+    justifyContent: "center",
   },
   iconFix: {
     width: 16,
@@ -128,6 +144,18 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     fontSize: 12,
     color: "black",
+  },
+  restrictedView: {
+    width: 90,
+    height: 20,
+    backgroundColor: "#FEF0DC",
+    borderRadius: 32,
+    paddingTop: 2,
+    paddingBottom: 2,
+    paddingLeft: 4,
+    paddingRight: 8,
+    flexDirection: "row",
+    gap: 2,
   },
   walkingText: {
     fontSize: 12,
